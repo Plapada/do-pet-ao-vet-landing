@@ -307,6 +307,8 @@
       position: relative;
       overflow: hidden;
       padding: 8rem 0 6rem;
+      background: linear-gradient(180deg, rgba(5,5,5,0.6) 0%, rgba(5,5,5,0.85) 40%, var(--bg-deep) 100%),
+                  url('assets/generated/hero-bg.png') center top / cover no-repeat;
     }
 
     .hero-glow {
@@ -595,6 +597,19 @@
       width: 100%;
       max-width: 420px;
       filter: drop-shadow(0 0 60px rgba(var(--gold-rgb), 0.1));
+    }
+
+    .vision-visual img {
+      width: 100%;
+      max-width: 420px;
+      border-radius: 1rem;
+      filter: drop-shadow(0 0 60px rgba(var(--gold-rgb), 0.15));
+      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), filter 0.6s ease;
+    }
+
+    .vision-visual img:hover {
+      transform: scale(1.03);
+      filter: drop-shadow(0 0 80px rgba(var(--gold-rgb), 0.25));
     }
 
     .vision-quote {
@@ -1077,6 +1092,100 @@
     }
 
     /* ═══════════════════════════════════════════════════════
+       BRAND GALLERY SHOWCASE
+       ═══════════════════════════════════════════════════════ */
+    .gallery-section {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .gallery-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 60% 40% at 50% 50%, rgba(var(--gold-rgb), 0.04) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: auto auto;
+      gap: 1.5rem;
+      margin-top: 4rem;
+    }
+
+    .gallery-item {
+      position: relative;
+      overflow: hidden;
+      border-radius: 1rem;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .gallery-item:first-child {
+      grid-column: 1 / -1;
+    }
+
+    .gallery-item::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 50%, rgba(5,5,5,0.6) 100%);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .gallery-item:first-child img {
+      max-height: 400px;
+    }
+
+    .gallery-item:not(:first-child) img {
+      height: 320px;
+    }
+
+    .gallery-item:hover {
+      border-color: var(--border);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.06);
+    }
+
+    .gallery-caption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 1.5rem 2rem;
+      z-index: 2;
+    }
+
+    .gallery-caption h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+
+    .gallery-caption p {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      font-family: 'JetBrains Mono', monospace;
+      letter-spacing: 0.05em;
+    }
+
+    /* ═══════════════════════════════════════════════════════
        SCROLL REVEAL
        ═══════════════════════════════════════════════════════ */
     .reveal {
@@ -1163,7 +1272,9 @@
       .method-item { grid-template-columns: 40px 1fr; gap: 1rem; }
       .method-dot { width: 40px; height: 40px; }
 
-      .vision-visual svg { max-width: 280px; }
+      .vision-visual svg, .vision-visual img { max-width: 280px; }
+      .gallery-grid { grid-template-columns: 1fr; }
+      .gallery-item:not(:first-child) img { height: 240px; }
 
       .footer-inner { flex-direction: column; text-align: center; }
 
@@ -1208,6 +1319,7 @@
         <li><a href="#visao">Visão</a></li>
         <li><a href="#pilares">Pilares</a></li>
         <li><a href="#metodo">Método</a></li>
+        <li><a href="#galeria">Galeria</a></li>
         <li><a href="#cadastro">Cadastre-se</a></li>
       </ul>
     </div>
@@ -1306,44 +1418,7 @@
     <div class="container">
       <div class="vision-grid">
         <div class="reveal-left vision-visual">
-          <!-- Custom SVG: Strategy Chess Piece Illustration -->
-          <svg viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <!-- Background glow -->
-            <circle cx="200" cy="200" r="150" fill="url(#visionGlow)" opacity="0.1"/>
-            <!-- Chess king silhouette -->
-            <g transform="translate(140, 60)">
-              <rect x="50" y="0" width="20" height="20" rx="2" fill="var(--gold)" opacity="0.8"/>
-              <rect x="55" y="-8" width="10" height="36" rx="2" fill="var(--gold)" opacity="0.6"/>
-              <path d="M30 40 Q60 30 90 40 L85 70 Q60 60 35 70 Z" fill="var(--gold)" opacity="0.4"/>
-              <path d="M35 70 Q60 60 85 70 L90 200 Q60 210 30 200 Z" fill="url(#kingBody)" opacity="0.6"/>
-              <ellipse cx="60" cy="220" rx="50" ry="12" fill="var(--gold)" opacity="0.3"/>
-              <ellipse cx="60" cy="230" rx="55" ry="14" fill="var(--gold)" opacity="0.2"/>
-            </g>
-            <!-- Orbiting elements -->
-            <circle cx="200" cy="200" r="140" stroke="var(--gold)" stroke-width="0.5" stroke-dasharray="4 8" opacity="0.2">
-              <animateTransform attributeName="transform" type="rotate" from="0 200 200" to="360 200 200" dur="30s" repeatCount="indefinite"/>
-            </circle>
-            <circle cx="200" cy="200" r="170" stroke="var(--gold)" stroke-width="0.3" stroke-dasharray="2 12" opacity="0.1">
-              <animateTransform attributeName="transform" type="rotate" from="360 200 200" to="0 200 200" dur="40s" repeatCount="indefinite"/>
-            </circle>
-            <!-- Small orbiting dots -->
-            <circle r="4" fill="var(--gold)" opacity="0.6">
-              <animateMotion dur="20s" repeatCount="indefinite" path="M200,60 A140,140 0 1,1 199,60 Z"/>
-            </circle>
-            <circle r="3" fill="var(--gold-light)" opacity="0.4">
-              <animateMotion dur="25s" repeatCount="indefinite" path="M200,30 A170,170 0 1,1 199,30 Z"/>
-            </circle>
-            <defs>
-              <radialGradient id="visionGlow" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stop-color="var(--gold)" stop-opacity="0.3"/>
-                <stop offset="100%" stop-color="var(--gold)" stop-opacity="0"/>
-              </radialGradient>
-              <linearGradient id="kingBody" x1="60" y1="70" x2="60" y2="200">
-                <stop offset="0%" stop-color="var(--gold)"/>
-                <stop offset="100%" stop-color="var(--gold-dark)"/>
-              </linearGradient>
-            </defs>
-          </svg>
+          <img src="assets/generated/strategy-illustration.png" alt="Peça de xadrez dourada representando estratégia — Do Pet ao Vet no Digital" loading="lazy">
         </div>
 
         <div class="reveal-right">
@@ -1531,6 +1606,51 @@
       </div>
     </div>
   </section>
+
+  <!-- ═══════════════════════════════════════
+       BRAND GALLERY
+       ═══════════════════════════════════════ -->
+  <section class="gallery-section" id="galeria">
+    <div class="container">
+      <div class="section-header reveal" style="text-align: center;">
+        <div class="section-label" style="justify-content: center;">Identidade</div>
+        <h2 class="section-title" style="text-align: center;">
+          A estética da<br>
+          <em>transformação</em>
+        </h2>
+        <p class="section-desc" style="margin: 0 auto; text-align: center;">
+          Cada detalhe visual comunica nossa essência — estratégia, conexão e
+          crescimento no mercado pet digital.
+        </p>
+      </div>
+
+      <div class="gallery-grid">
+        <div class="gallery-item reveal" style="--i: 0">
+          <img src="assets/generated/connection.png" alt="Conexão dourada entre negócios pet e o digital — mãos de luz representando transformação" loading="lazy">
+          <div class="gallery-caption">
+            <h4>Conexão Digital</h4>
+            <p>A ponte entre o seu negócio e o mundo digital</p>
+          </div>
+        </div>
+        <div class="gallery-item reveal" style="--i: 1">
+          <img src="assets/generated/digital-growth.png" alt="Crescimento digital — árvore dourada nascendo de raízes tecnológicas" loading="lazy">
+          <div class="gallery-caption">
+            <h4>Crescimento</h4>
+            <p>Do analógico ao digital</p>
+          </div>
+        </div>
+        <div class="gallery-item reveal" style="--i: 2">
+          <img src="assets/generated/pet-silhouette.png" alt="Silhuetas douradas de cão e gato olhando para partículas de luz digital" loading="lazy">
+          <div class="gallery-caption">
+            <h4>O Mercado Pet</h4>
+            <p>No centro de tudo</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
 
   <!-- ═══════════════════════════════════════
        STATS STRIP

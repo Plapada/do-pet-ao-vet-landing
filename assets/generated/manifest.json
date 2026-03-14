@@ -1,0 +1,26 @@
+{
+  "generated_at": "2026-03-14T21:46:38.690Z",
+  "model": "gemini-2.5-flash-image",
+  "images": [
+    {
+      "name": "hero-bg",
+      "path": "./assets/generated/hero-bg.png"
+    },
+    {
+      "name": "strategy-illustration",
+      "path": "./assets/generated/strategy-illustration.png"
+    },
+    {
+      "name": "digital-growth",
+      "path": "./assets/generated/digital-growth.png"
+    },
+    {
+      "name": "connection",
+      "path": "./assets/generated/connection.png"
+    },
+    {
+      "name": "pet-silhouette",
+      "path": "./assets/generated/pet-silhouette.png"
+    }
+  ]
+}
