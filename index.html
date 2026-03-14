@@ -1,0 +1,1888 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Do Pet ao Vet no Digital — Algo Grande Está Chegando</title>
+  <meta name="description" content="O futuro do marketing digital para o mercado pet está chegando. Veterinários e donos de pet shop: preparem-se para elevar seu posicionamento. Cadastre-se e seja o primeiro a saber.">
+  <meta name="keywords" content="marketing digital pet shop, marketing veterinário, posicionamento digital, mercado pet, Do Pet ao Vet">
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="Do Pet ao Vet no Digital">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Do Pet ao Vet no Digital — Algo Grande Está Chegando">
+  <meta property="og:description" content="O futuro do marketing digital para veterinários e pet shops. Cadastre-se e seja o primeiro a saber.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Do Pet ao Vet no Digital">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Do Pet ao Vet no Digital — Algo Grande Está Chegando">
+  <meta name="twitter:description" content="O futuro do marketing digital para o mercado pet está chegando.">
+
+  <!-- Canonical -->
+  <link rel="canonical" href="https://dopetaovetnodigital.com.br">
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Do Pet ao Vet no Digital",
+    "description": "Educação e estratégia de marketing digital para veterinários e donos de pet shop",
+    "url": "https://dopetaovetnodigital.com.br"
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400;1,700&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+
+  <style>
+    /* ═══════════════════════════════════════════════════════
+       CSS CUSTOM PROPERTIES
+       ═══════════════════════════════════════════════════════ */
+    :root {
+      --gold: #d4a843;
+      --gold-light: #f0d078;
+      --gold-dark: #a07c2e;
+      --gold-rgb: 212, 168, 67;
+      --gold-glow: rgba(212, 168, 67, 0.4);
+
+      --bg-deep: #050505;
+      --bg: #0a0a0a;
+      --bg-card: #0f0f0f;
+      --bg-elevated: #161616;
+      --bg-input: #111111;
+
+      --text: #eae5da;
+      --text-secondary: #b0a898;
+      --text-muted: #706a60;
+      --text-dim: #3a3630;
+
+      --border: rgba(212, 168, 67, 0.12);
+      --border-subtle: rgba(255, 255, 255, 0.06);
+
+      --success: #4ade80;
+      --error: #f87171;
+    }
+
+    /* ═══════════════════════════════════════════════════════
+       RESET & BASE
+       ═══════════════════════════════════════════════════════ */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scrollbar-width: thin;
+      scrollbar-color: var(--gold-dark) var(--bg-deep);
+    }
+
+    body {
+      font-family: 'Space Grotesk', sans-serif;
+      background: var(--bg-deep);
+      color: var(--text);
+      line-height: 1.7;
+      overflow-x: hidden;
+      font-weight: 300;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::selection { background: var(--gold); color: var(--bg-deep); }
+
+    a { color: var(--gold); text-decoration: none; transition: all 0.3s ease; }
+    a:hover { color: var(--gold-light); }
+
+    img { max-width: 100%; display: block; }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 clamp(1.5rem, 4vw, 3rem);
+    }
+
+    /* ═══════════════════════════════════════════════════════
+       ANIMATED BACKGROUND PARTICLES
+       ═══════════════════════════════════════════════════════ */
+    #particles-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.4;
+    }
+
+    /* ═══════════════════════════════════════════════════════
+       NAVIGATION
+       ═══════════════════════════════════════════════════════ */
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: 1.5rem 0;
+      transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .nav.scrolled {
+      padding: 0.75rem 0;
+      background: rgba(5, 5, 5, 0.8);
+      backdrop-filter: blur(24px) saturate(1.2);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .nav-logo-icon {
+      width: 40px;
+      height: 40px;
+    }
+
+    .nav-logo-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: 0.02em;
+    }
+
+    .nav-logo-text .gold { color: var(--gold); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: var(--gold);
+      transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .nav-links a:hover { color: var(--gold); }
+    .nav-links a:hover::after { width: 100%; }
+
+    /* ═══════════════════════════════════════════════════════
+       FUTURISTIC BUTTONS
+       ═══════════════════════════════════════════════════════ */
+    .btn-future {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 1.1rem 2.5rem;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--bg-deep);
+      background: linear-gradient(135deg, var(--gold), var(--gold-light), var(--gold));
+      background-size: 200% 200%;
+      border: none;
+      cursor: pointer;
+      overflow: hidden;
+      isolation: isolate;
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
+      animation: gradientShift 4s ease infinite;
+    }
+
+    @keyframes gradientShift {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    .btn-future::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, transparent 30%, rgba(255,255,255,0.3) 50%, transparent 70%);
+      transform: translateX(-100%);
+      transition: transform 0.7s ease;
+    }
+
+    .btn-future:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow:
+        0 0 20px var(--gold-glow),
+        0 0 40px rgba(var(--gold-rgb), 0.2),
+        0 10px 40px rgba(0,0,0,0.3);
+      color: var(--bg-deep);
+    }
+
+    .btn-future:hover::before {
+      transform: translateX(100%);
+    }
+
+    .btn-future .btn-text {
+      position: relative;
+      z-index: 2;
+    }
+
+    .btn-future .btn-icon {
+      position: relative;
+      z-index: 2;
+      transition: transform 0.3s ease;
+    }
+
+    .btn-future:hover .btn-icon {
+      transform: translateX(4px);
+    }
+
+    .btn-outline {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 1.1rem 2.5rem;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      background: transparent;
+      border: 1px solid var(--gold);
+      cursor: pointer;
+      overflow: hidden;
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .btn-outline::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--gold);
+      transform: scaleY(0);
+      transform-origin: bottom;
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      z-index: -1;
+    }
+
+    .btn-outline:hover {
+      color: var(--bg-deep);
+      border-color: var(--gold);
+      box-shadow: 0 0 20px var(--gold-glow);
+    }
+
+    .btn-outline:hover::before {
+      transform: scaleY(1);
+    }
+
+    /* ═══════════════════════════════════════════════════════
+       HERO SECTION — COMING SOON
+       ═══════════════════════════════════════════════════════ */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      padding: 8rem 0 6rem;
+    }
+
+    .hero-glow {
+      position: absolute;
+      width: 600px;
+      height: 600px;
+      border-radius: 50%;
+      filter: blur(120px);
+      opacity: 0.12;
+      pointer-events: none;
+      animation: glowPulse 6s ease-in-out infinite;
+    }
+
+    .hero-glow-1 {
+      top: -200px;
+      right: -100px;
+      background: var(--gold);
+    }
+
+    .hero-glow-2 {
+      bottom: -200px;
+      left: -200px;
+      background: var(--gold-dark);
+      animation-delay: 3s;
+    }
+
+    @keyframes glowPulse {
+      0%, 100% { opacity: 0.08; transform: scale(1); }
+      50% { opacity: 0.15; transform: scale(1.1); }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .hero-coming-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.6rem 1.5rem;
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      font-weight: 400;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      background: rgba(var(--gold-rgb), 0.04);
+      margin-bottom: 3rem;
+      opacity: 0;
+      animation: fadeDown 1s ease forwards 0.5s;
+    }
+
+    .hero-coming-badge .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--gold);
+      animation: dotPulse 2s ease-in-out infinite;
+    }
+
+    @keyframes dotPulse {
+      0%, 100% { opacity: 1; box-shadow: 0 0 0 0 var(--gold-glow); }
+      50% { opacity: 0.6; box-shadow: 0 0 0 8px rgba(var(--gold-rgb), 0); }
+    }
+
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3.5rem, 8vw, 7rem);
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      margin-bottom: 2rem;
+      opacity: 0;
+      animation: titleReveal 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards 0.8s;
+    }
+
+    .hero-title .line {
+      display: block;
+      overflow: hidden;
+    }
+
+    .hero-title .line span {
+      display: inline-block;
+      transform: translateY(100%);
+      animation: lineUp 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .hero-title .line:nth-child(1) span { animation-delay: 0.9s; }
+    .hero-title .line:nth-child(2) span { animation-delay: 1.05s; }
+    .hero-title .line:nth-child(3) span { animation-delay: 1.2s; }
+
+    @keyframes lineUp {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+
+    @keyframes titleReveal {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .hero-title em {
+      font-style: italic;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1rem, 1.5vw, 1.2rem);
+      color: var(--text-secondary);
+      line-height: 1.9;
+      max-width: 580px;
+      margin: 0 auto 3rem;
+      opacity: 0;
+      animation: fadeUp 1s ease forwards 1.4s;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1.25rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp 1s ease forwards 1.6s;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Hero SVG illustration */
+    .hero-illustration {
+      margin-top: 5rem;
+      opacity: 0;
+      animation: fadeUp 1.2s ease forwards 1.8s;
+    }
+
+    .hero-illustration svg {
+      max-width: 700px;
+      margin: 0 auto;
+      filter: drop-shadow(0 0 40px rgba(var(--gold-rgb), 0.15));
+    }
+
+    /* Scroll indicator */
+    .scroll-hint {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+      opacity: 0;
+      animation: fadeUp 1s ease forwards 2.2s;
+    }
+
+    .scroll-hint-line {
+      width: 1px;
+      height: 50px;
+      position: relative;
+      overflow: hidden;
+      background: var(--text-dim);
+    }
+
+    .scroll-hint-line::after {
+      content: '';
+      position: absolute;
+      top: -100%;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--gold);
+      animation: scrollLine 2s ease-in-out infinite;
+    }
+
+    @keyframes scrollLine {
+      0% { top: -100%; }
+      50% { top: 100%; }
+      100% { top: 100%; }
+    }
+
+    .scroll-hint span {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      writing-mode: vertical-rl;
+    }
+
+    /* ═══════════════════════════════════════════════════════
+       SECTION GLOBALS
+       ═══════════════════════════════════════════════════════ */
+    section { padding: clamp(6rem, 14vw, 10rem) 0; position: relative; }
+
+    .section-header {
+      margin-bottom: 4rem;
+    }
+
+    .section-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.65rem;
+      font-weight: 400;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .section-label::before {
+      content: '';
+      width: 30px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.25rem;
+    }
+
+    .section-title em {
+      font-style: italic;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .section-desc {
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      max-width: 520px;
+      line-height: 1.8;
+    }
+
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--border), transparent);
+    }
+
+    /* ═══════════════════════════════════════════════════════
+       ABOUT — VISION SECTION
+       ═══════════════════════════════════════════════════════ */
+    .vision {
+      position: relative;
+    }
+
+    .vision-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(3rem, 8vw, 6rem);
+      align-items: center;
+    }
+
+    .vision-visual {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .vision-visual svg {
+      width: 100%;
+      max-width: 420px;
+      filter: drop-shadow(0 0 60px rgba(var(--gold-rgb), 0.1));
+    }
+
+    .vision-quote {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem;
+      font-style: italic;
+      color: var(--gold-light);
+      line-height: 1.6;
+      margin-top: 2.5rem;
+      padding-left: 1.5rem;
+      border-left: 2px solid var(--gold-dark);
+    }
+
+    /* ═══════════════════════════════════════════════════════
+       PILLARS WITH CUSTOM ICONS
+       ═══════════════════════════════════════════════════════ */
+    .pillars-section {
+      background:
+        linear-gradient(180deg, var(--bg-deep) 0%, var(--bg-card) 50%, var(--bg-deep) 100%);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin-top: 4rem;
+    }
+
+    .pillar-card {
+      padding: 2.5rem 2rem;
+      border: 1px solid var(--border-subtle);
+      border-radius: 1rem;
+      background: rgba(255, 255, 255, 0.01);
+      position: relative;
+      overflow: hidden;
+      transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .pillar-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 0%, rgba(var(--gold-rgb), 0.08) 0%, transparent 70%);
+      opacity: 0;
+      transition: opacity 0.5s ease;
+    }
+
+    .pillar-card:hover {
+      border-color: var(--border);
+      transform: translateY(-8px);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    }
+
+    .pillar-card:hover::before {
+      opacity: 1;
+    }
+
+    .pillar-icon {
+      width: 56px;
+      height: 56px;
+      margin-bottom: 1.75rem;
+      color: var(--gold);
+      position: relative;
+      z-index: 2;
+    }
+
+    .pillar-number {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .pillar-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .pillar-desc {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      line-height: 1.75;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* ═══════════════════════════════════════════════════════
+       METHOD — TIMELINE STYLE
+       ═══════════════════════════════════════════════════════ */
+    .method-timeline {
+      margin-top: 4rem;
+      position: relative;
+    }
+
+    .method-timeline::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 28px;
+      bottom: 0;
+      width: 1px;
+      background: linear-gradient(to bottom, var(--gold), var(--border), transparent);
+    }
+
+    .method-item {
+      display: grid;
+      grid-template-columns: 56px 1fr;
+      gap: 2rem;
+      margin-bottom: 3rem;
+      position: relative;
+    }
+
+    .method-dot {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--bg-deep);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      z-index: 2;
+      transition: all 0.4s ease;
+    }
+
+    .method-dot .dot-inner {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--gold);
+      transition: all 0.4s ease;
+    }
+
+    .method-item:hover .method-dot {
+      border-color: var(--gold);
+      box-shadow: 0 0 20px var(--gold-glow);
+    }
+
+    .method-item:hover .method-dot .dot-inner {
+      transform: scale(1.5);
+    }
+
+    .method-content {
+      padding: 2rem 2.5rem;
+      border: 1px solid var(--border-subtle);
+      border-radius: 0.75rem;
+      background: var(--bg-card);
+      transition: all 0.4s ease;
+    }
+
+    .method-item:hover .method-content {
+      border-color: var(--border);
+      background: var(--bg-elevated);
+    }
+
+    .method-step {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.75rem;
+    }
+
+    .method-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+
+    .method-desc {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      line-height: 1.75;
+    }
+
+    /* ═══════════════════════════════════════════════════════
+       STATS COUNTER
+       ═══════════════════════════════════════════════════════ */
+    .stats-strip {
+      padding: 5rem 0;
+      background: var(--bg-card);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2rem;
+      text-align: center;
+    }
+
+    .stat {
+      position: relative;
+    }
+
+    .stat::after {
+      content: '';
+      position: absolute;
+      right: 0;
+      top: 20%;
+      height: 60%;
+      width: 1px;
+      background: var(--border);
+    }
+
+    .stat:last-child::after { display: none; }
+
+    .stat-value {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.5rem, 4vw, 3.5rem);
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+
+    .stat-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    /* ═══════════════════════════════════════════════════════
+       REGISTRATION FORM
+       ═══════════════════════════════════════════════════════ */
+    .form-section {
+      position: relative;
+    }
+
+    .form-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(var(--gold-rgb), 0.05) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .form-container {
+      max-width: 640px;
+      margin: 0 auto;
+      text-align: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .form-wrapper {
+      margin-top: 3rem;
+      padding: 3rem;
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+      background: var(--bg-card);
+      backdrop-filter: blur(10px);
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+      text-align: left;
+    }
+
+    .form-label {
+      display: block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    .form-input,
+    .form-select,
+    .form-textarea {
+      width: 100%;
+      padding: 1rem 1.25rem;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 300;
+      color: var(--text);
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: 0.5rem;
+      outline: none;
+      transition: all 0.3s ease;
+    }
+
+    .form-input:focus,
+    .form-select:focus,
+    .form-textarea:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(var(--gold-rgb), 0.1);
+    }
+
+    .form-input::placeholder {
+      color: var(--text-dim);
+    }
+
+    .form-select {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%23706a60' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 1rem center;
+      padding-right: 2.5rem;
+    }
+
+    .form-select option {
+      background: var(--bg-card);
+      color: var(--text);
+    }
+
+    .form-textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .form-divider {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin: 2.5rem 0;
+      color: var(--text-dim);
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    .form-divider::before,
+    .form-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .form-success {
+      display: none;
+      text-align: center;
+      padding: 3rem 2rem;
+    }
+
+    .form-success.active {
+      display: block;
+      animation: fadeUp 0.6s ease;
+    }
+
+    .form-success-icon {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 1.5rem;
+      color: var(--success);
+    }
+
+    .form-success h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.75rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .form-success p {
+      color: var(--text-secondary);
+    }
+
+    /* ═══════════════════════════════════════════════════════
+       MEETING SCHEDULER
+       ═══════════════════════════════════════════════════════ */
+    .scheduler-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .time-slot {
+      padding: 0.85rem 1rem;
+      border: 1px solid var(--border-subtle);
+      border-radius: 0.5rem;
+      text-align: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      background: transparent;
+      width: 100%;
+    }
+
+    .time-slot:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: rgba(var(--gold-rgb), 0.05);
+    }
+
+    .time-slot.selected {
+      border-color: var(--gold);
+      background: rgba(var(--gold-rgb), 0.1);
+      color: var(--gold);
+      box-shadow: 0 0 15px rgba(var(--gold-rgb), 0.1);
+    }
+
+    /* ═══════════════════════════════════════════════════════
+       FOOTER
+       ═══════════════════════════════════════════════════════ */
+    .footer {
+      padding: 3rem 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .footer-brand-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    .footer-brand-text .gold { color: var(--gold); }
+
+    .footer-copy {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      color: var(--text-dim);
+    }
+
+    .footer-social {
+      display: flex;
+      gap: 0.75rem;
+    }
+
+    .footer-social a {
+      width: 42px;
+      height: 42px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--border-subtle);
+      border-radius: 50%;
+      color: var(--text-muted);
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .footer-social a:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      transform: translateY(-4px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    }
+
+    /* ═══════════════════════════════════════════════════════
+       SCROLL REVEAL
+       ═══════════════════════════════════════════════════════ */
+    .reveal {
+      opacity: 0;
+      transform: translateY(50px);
+      transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal.revealed { opacity: 1; transform: translateY(0); }
+
+    .reveal-left {
+      opacity: 0;
+      transform: translateX(-60px);
+      transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal-left.revealed { opacity: 1; transform: translateX(0); }
+
+    .reveal-right {
+      opacity: 0;
+      transform: translateX(60px);
+      transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal-right.revealed { opacity: 1; transform: translateX(0); }
+
+    .stagger > * {
+      transition-delay: calc(var(--i, 0) * 0.15s);
+    }
+
+    /* ═══════════════════════════════════════════════════════
+       CUSTOM CURSOR GLOW
+       ═══════════════════════════════════════════════════════ */
+    .cursor-glow {
+      position: fixed;
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(var(--gold-rgb), 0.06) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 1;
+      transform: translate(-50%, -50%);
+      transition: opacity 0.3s ease;
+      opacity: 0;
+    }
+
+    .cursor-glow.visible { opacity: 1; }
+
+    /* ═══════════════════════════════════════════════════════
+       RESPONSIVE
+       ═══════════════════════════════════════════════════════ */
+    @media (max-width: 1024px) {
+      .vision-grid { grid-template-columns: 1fr; }
+      .pillars-grid { grid-template-columns: 1fr 1fr; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .stat:nth-child(2)::after { display: none; }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+
+      .hero { min-height: 100svh; padding: 6rem 0 4rem; }
+      .hero-title { font-size: clamp(2.75rem, 12vw, 4rem); }
+
+      .hero-actions {
+        flex-direction: column;
+        width: 100%;
+      }
+
+      .btn-future, .btn-outline {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .pillars-grid { grid-template-columns: 1fr; }
+      .stats-grid { grid-template-columns: 1fr 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .scheduler-grid { grid-template-columns: 1fr 1fr; }
+
+      .method-timeline::before { left: 20px; }
+      .method-item { grid-template-columns: 40px 1fr; gap: 1rem; }
+      .method-dot { width: 40px; height: 40px; }
+
+      .vision-visual svg { max-width: 280px; }
+
+      .footer-inner { flex-direction: column; text-align: center; }
+
+      .reveal { transform: translateY(30px); }
+      .reveal-left, .reveal-right { transform: translateY(30px); }
+
+      .cursor-glow { display: none; }
+    }
+
+    @media (max-width: 480px) {
+      .scheduler-grid { grid-template-columns: 1fr; }
+      .form-wrapper { padding: 2rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Cursor glow effect -->
+  <div class="cursor-glow" id="cursorGlow"></div>
+
+  <!-- Background particles -->
+  <canvas id="particles-canvas"></canvas>
+
+  <!-- ═══════════════════════════════════════
+       NAVIGATION
+       ═══════════════════════════════════════ -->
+  <nav class="nav" id="nav">
+    <div class="container nav-inner">
+      <a href="#" class="nav-logo">
+        <!-- Custom SVG Logo -->
+        <svg class="nav-logo-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="20" cy="20" r="19" stroke="var(--gold)" stroke-width="1"/>
+          <path d="M12 25C12 25 14 19 16 19C18 19 17 24 19 24C21 24 20 17 22 17C24 17 23 22 25 22C27 22 28 18 28 18" stroke="var(--gold)" stroke-width="1.5" stroke-linecap="round"/>
+          <circle cx="14" cy="14" r="2.5" fill="var(--gold)" opacity="0.3"/>
+          <circle cx="26" cy="13" r="2" fill="var(--gold)" opacity="0.2"/>
+          <path d="M16 10L17 8L18 10" stroke="var(--gold)" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M24 9L25 7L26 9" stroke="var(--gold)" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="nav-logo-text">do <span class="gold">Pet</span> ao <span class="gold">Vet</span></span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#visao">Visão</a></li>
+        <li><a href="#pilares">Pilares</a></li>
+        <li><a href="#metodo">Método</a></li>
+        <li><a href="#cadastro">Cadastre-se</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════════════════════════
+       HERO — COMING SOON
+       ═══════════════════════════════════════ -->
+  <section class="hero" id="hero">
+    <div class="hero-glow hero-glow-1"></div>
+    <div class="hero-glow hero-glow-2"></div>
+
+    <div class="container hero-content">
+      <div class="hero-coming-badge">
+        <span class="dot"></span>
+        Em breve — algo grande está chegando
+      </div>
+
+      <h1 class="hero-title" aria-label="O futuro do mercado pet no digital">
+        <span class="line"><span>O futuro do</span></span>
+        <span class="line"><span><em>mercado pet</em></span></span>
+        <span class="line"><span>no digital</span></span>
+      </h1>
+
+      <p class="hero-subtitle">
+        Estamos construindo a maior plataforma de educação e posicionamento
+        digital para veterinários e donos de pet shop. Fique atento — a
+        transformação está chegando.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#cadastro" class="btn-future">
+          <span class="btn-text">Quero ser o primeiro a saber</span>
+          <span class="btn-icon">→</span>
+        </a>
+        <a href="#visao" class="btn-outline">
+          <span>Conheça a visão</span>
+        </a>
+      </div>
+
+      <!-- Custom SVG Illustration -->
+      <div class="hero-illustration" aria-hidden="true">
+        <svg viewBox="0 0 700 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Abstract golden wave -->
+          <path d="M0 150 Q100 80 175 120 Q250 160 350 100 Q450 40 525 110 Q600 180 700 100" stroke="url(#goldGradient)" stroke-width="1" fill="none" opacity="0.5">
+            <animate attributeName="d" dur="8s" repeatCount="indefinite"
+              values="M0 150 Q100 80 175 120 Q250 160 350 100 Q450 40 525 110 Q600 180 700 100;
+                      M0 120 Q100 160 175 100 Q250 40 350 130 Q450 160 525 80 Q600 100 700 130;
+                      M0 150 Q100 80 175 120 Q250 160 350 100 Q450 40 525 110 Q600 180 700 100"/>
+          </path>
+          <path d="M0 150 Q100 80 175 120 Q250 160 350 100 Q450 40 525 110 Q600 180 700 100" stroke="url(#goldGradient)" stroke-width="0.5" fill="none" opacity="0.3" transform="translate(0, 15)">
+            <animate attributeName="d" dur="10s" repeatCount="indefinite"
+              values="M0 150 Q100 80 175 120 Q250 160 350 100 Q450 40 525 110 Q600 180 700 100;
+                      M0 130 Q100 170 175 90 Q250 50 350 140 Q450 170 525 70 Q600 120 700 110;
+                      M0 150 Q100 80 175 120 Q250 160 350 100 Q450 40 525 110 Q600 180 700 100"/>
+          </path>
+          <!-- Floating dots -->
+          <circle cx="175" cy="120" r="3" fill="var(--gold)" opacity="0.6">
+            <animate attributeName="cy" dur="4s" repeatCount="indefinite" values="120;100;120"/>
+            <animate attributeName="opacity" dur="4s" repeatCount="indefinite" values="0.6;1;0.6"/>
+          </circle>
+          <circle cx="350" cy="100" r="4" fill="var(--gold)" opacity="0.8">
+            <animate attributeName="cy" dur="5s" repeatCount="indefinite" values="100;130;100"/>
+          </circle>
+          <circle cx="525" cy="110" r="3" fill="var(--gold)" opacity="0.5">
+            <animate attributeName="cy" dur="6s" repeatCount="indefinite" values="110;80;110"/>
+          </circle>
+          <!-- Pet silhouette markers -->
+          <g transform="translate(150, 60)" opacity="0.15">
+            <path d="M0 20C0 20 5 10 10 10C15 10 15 18 15 18C15 18 20 10 25 10C30 10 30 20 30 20C30 20 35 25 25 30C20 33 15 30 15 30C15 30 10 33 5 30C-5 25 0 20 0 20Z" fill="var(--gold)"/>
+          </g>
+          <g transform="translate(500, 50)" opacity="0.15">
+            <path d="M0 20C0 20 5 10 10 10C15 10 15 18 15 18C15 18 20 10 25 10C30 10 30 20 30 20C30 20 35 25 25 30C20 33 15 30 15 30C15 30 10 33 5 30C-5 25 0 20 0 20Z" fill="var(--gold)"/>
+          </g>
+          <defs>
+            <linearGradient id="goldGradient" x1="0" y1="0" x2="700" y2="0">
+              <stop offset="0%" stop-color="var(--gold-dark)" stop-opacity="0.3"/>
+              <stop offset="50%" stop-color="var(--gold)" stop-opacity="1"/>
+              <stop offset="100%" stop-color="var(--gold-dark)" stop-opacity="0.3"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+    </div>
+
+    <div class="scroll-hint">
+      <div class="scroll-hint-line"></div>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       VISION / ABOUT
+       ═══════════════════════════════════════ -->
+  <section class="vision" id="visao">
+    <div class="container">
+      <div class="vision-grid">
+        <div class="reveal-left vision-visual">
+          <!-- Custom SVG: Strategy Chess Piece Illustration -->
+          <svg viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Background glow -->
+            <circle cx="200" cy="200" r="150" fill="url(#visionGlow)" opacity="0.1"/>
+            <!-- Chess king silhouette -->
+            <g transform="translate(140, 60)">
+              <rect x="50" y="0" width="20" height="20" rx="2" fill="var(--gold)" opacity="0.8"/>
+              <rect x="55" y="-8" width="10" height="36" rx="2" fill="var(--gold)" opacity="0.6"/>
+              <path d="M30 40 Q60 30 90 40 L85 70 Q60 60 35 70 Z" fill="var(--gold)" opacity="0.4"/>
+              <path d="M35 70 Q60 60 85 70 L90 200 Q60 210 30 200 Z" fill="url(#kingBody)" opacity="0.6"/>
+              <ellipse cx="60" cy="220" rx="50" ry="12" fill="var(--gold)" opacity="0.3"/>
+              <ellipse cx="60" cy="230" rx="55" ry="14" fill="var(--gold)" opacity="0.2"/>
+            </g>
+            <!-- Orbiting elements -->
+            <circle cx="200" cy="200" r="140" stroke="var(--gold)" stroke-width="0.5" stroke-dasharray="4 8" opacity="0.2">
+              <animateTransform attributeName="transform" type="rotate" from="0 200 200" to="360 200 200" dur="30s" repeatCount="indefinite"/>
+            </circle>
+            <circle cx="200" cy="200" r="170" stroke="var(--gold)" stroke-width="0.3" stroke-dasharray="2 12" opacity="0.1">
+              <animateTransform attributeName="transform" type="rotate" from="360 200 200" to="0 200 200" dur="40s" repeatCount="indefinite"/>
+            </circle>
+            <!-- Small orbiting dots -->
+            <circle r="4" fill="var(--gold)" opacity="0.6">
+              <animateMotion dur="20s" repeatCount="indefinite" path="M200,60 A140,140 0 1,1 199,60 Z"/>
+            </circle>
+            <circle r="3" fill="var(--gold-light)" opacity="0.4">
+              <animateMotion dur="25s" repeatCount="indefinite" path="M200,30 A170,170 0 1,1 199,30 Z"/>
+            </circle>
+            <defs>
+              <radialGradient id="visionGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="var(--gold)" stop-opacity="0.3"/>
+                <stop offset="100%" stop-color="var(--gold)" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="kingBody" x1="60" y1="70" x2="60" y2="200">
+                <stop offset="0%" stop-color="var(--gold)"/>
+                <stop offset="100%" stop-color="var(--gold-dark)"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+
+        <div class="reveal-right">
+          <div class="section-label">Nossa visão</div>
+          <h2 class="section-title">
+            Não é sobre postar.<br>
+            É sobre <em>posicionar.</em>
+          </h2>
+          <p class="section-desc">
+            O <strong>Do Pet ao Vet no Digital</strong> está sendo construído para mudar
+            a forma como o mercado pet se comunica. Marketing não é sorte — é
+            estratégia aplicada com propósito.
+          </p>
+          <p class="section-desc" style="margin-top: 1rem;">
+            Em breve, veterinários e donos de pet shop terão acesso a uma educação
+            digital que transforma presença online em ativo de negócio.
+          </p>
+          <div class="vision-quote">
+            "O segredo não é o algoritmo. É a mensagem certa, para o público certo."
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ═══════════════════════════════════════
+       PILLARS
+       ═══════════════════════════════════════ -->
+  <section class="pillars-section" id="pilares">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-label">O que vem por aí</div>
+        <h2 class="section-title">
+          Três pilares para<br>
+          <em>dominar</em> o digital
+        </h2>
+      </div>
+
+      <div class="pillars-grid stagger">
+        <!-- Pillar 1: Strategy -->
+        <div class="pillar-card reveal" style="--i: 0">
+          <div class="pillar-icon">
+            <svg viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="28" cy="28" r="27" stroke="currentColor" stroke-width="0.5" opacity="0.3"/>
+              <path d="M28 12L32 20H24L28 12Z" fill="currentColor" opacity="0.6"/>
+              <rect x="24" y="20" width="8" height="16" rx="1" fill="currentColor" opacity="0.4"/>
+              <rect x="20" y="36" width="16" height="3" rx="1" fill="currentColor" opacity="0.5"/>
+              <rect x="18" y="39" width="20" height="3" rx="1" fill="currentColor" opacity="0.3"/>
+              <circle cx="28" cy="28" r="20" stroke="currentColor" stroke-width="0.5" stroke-dasharray="3 5" opacity="0.2">
+                <animateTransform attributeName="transform" type="rotate" from="0 28 28" to="360 28 28" dur="20s" repeatCount="indefinite"/>
+              </circle>
+            </svg>
+          </div>
+          <div class="pillar-number">Pilar 01</div>
+          <h3 class="pillar-title">Estratégia</h3>
+          <p class="pillar-desc">
+            Marketing não é promessa vazia. Vamos ensinar como comunicar valor,
+            gerar confiança e ser lembrado no momento da decisão do cliente.
+          </p>
+        </div>
+
+        <!-- Pillar 2: Positioning -->
+        <div class="pillar-card reveal" style="--i: 1">
+          <div class="pillar-icon">
+            <svg viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="28" cy="28" r="27" stroke="currentColor" stroke-width="0.5" opacity="0.3"/>
+              <circle cx="28" cy="28" r="8" stroke="currentColor" stroke-width="1.5" opacity="0.6"/>
+              <circle cx="28" cy="28" r="3" fill="currentColor" opacity="0.8"/>
+              <circle cx="28" cy="28" r="15" stroke="currentColor" stroke-width="0.5" stroke-dasharray="2 4" opacity="0.3"/>
+              <line x1="28" y1="8" x2="28" y2="18" stroke="currentColor" stroke-width="0.8" opacity="0.4"/>
+              <line x1="28" y1="38" x2="28" y2="48" stroke="currentColor" stroke-width="0.8" opacity="0.4"/>
+              <line x1="8" y1="28" x2="18" y2="28" stroke="currentColor" stroke-width="0.8" opacity="0.4"/>
+              <line x1="38" y1="28" x2="48" y2="28" stroke="currentColor" stroke-width="0.8" opacity="0.4"/>
+              <circle cx="28" cy="28" r="22" stroke="currentColor" stroke-width="0.3" stroke-dasharray="1 6" opacity="0.15">
+                <animateTransform attributeName="transform" type="rotate" from="0 28 28" to="-360 28 28" dur="25s" repeatCount="indefinite"/>
+              </circle>
+            </svg>
+          </div>
+          <div class="pillar-number">Pilar 02</div>
+          <h3 class="pillar-title">Posicionamento</h3>
+          <p class="pillar-desc">
+            Quem cresce não é quem grita mais alto. É quem se posiciona com
+            clareza e transforma presença digital em ativo de negócio.
+          </p>
+        </div>
+
+        <!-- Pillar 3: Education -->
+        <div class="pillar-card reveal" style="--i: 2">
+          <div class="pillar-icon">
+            <svg viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="28" cy="28" r="27" stroke="currentColor" stroke-width="0.5" opacity="0.3"/>
+              <!-- Brain-like shape -->
+              <path d="M22 20C22 20 18 20 18 25C18 28 20 29 20 29C20 29 17 30 17 34C17 38 22 38 22 38" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity="0.5"/>
+              <path d="M34 20C34 20 38 20 38 25C38 28 36 29 36 29C36 29 39 30 39 34C39 38 34 38 34 38" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity="0.5"/>
+              <path d="M22 20C22 20 24 16 28 16C32 16 34 20 34 20" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity="0.5"/>
+              <path d="M22 38C22 38 25 42 28 42C31 42 34 38 34 38" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity="0.5"/>
+              <circle cx="24" cy="26" r="2" fill="currentColor" opacity="0.4"/>
+              <circle cx="32" cy="26" r="2" fill="currentColor" opacity="0.4"/>
+              <circle cx="28" cy="32" r="2" fill="currentColor" opacity="0.3"/>
+              <line x1="26" y1="26" x2="28" y2="32" stroke="currentColor" stroke-width="0.5" opacity="0.3"/>
+              <line x1="30" y1="26" x2="28" y2="32" stroke="currentColor" stroke-width="0.5" opacity="0.3"/>
+              <circle cx="28" cy="28" r="22" stroke="currentColor" stroke-width="0.3" stroke-dasharray="1 6" opacity="0.15">
+                <animateTransform attributeName="transform" type="rotate" from="0 28 28" to="360 28 28" dur="30s" repeatCount="indefinite"/>
+              </circle>
+            </svg>
+          </div>
+          <div class="pillar-number">Pilar 03</div>
+          <h3 class="pillar-title">Educação</h3>
+          <p class="pillar-desc">
+            Educação prática para quem decide crescer. Conteúdo é a forma mais
+            poderosa de construir autoridade e confiança no mercado pet.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       METHOD — TIMELINE
+       ═══════════════════════════════════════ -->
+  <section class="method-section" id="metodo">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-label">Como funciona</div>
+        <h2 class="section-title">
+          O caminho para<br>
+          <em>virar a chave</em>
+        </h2>
+        <p class="section-desc">
+          Um método prático e direto para transformar sua presença digital
+          em resultados reais — quando estivermos prontos.
+        </p>
+      </div>
+
+      <div class="method-timeline">
+        <div class="method-item reveal" style="--i: 0">
+          <div class="method-dot"><div class="dot-inner"></div></div>
+          <div class="method-content">
+            <div class="method-step">Fase 01</div>
+            <h3 class="method-title">Diagnóstico Digital</h3>
+            <p class="method-desc">
+              Analisamos sua presença online, comunicação atual e os gaps que
+              impedem seu negócio de ser escolhido no digital.
+            </p>
+          </div>
+        </div>
+
+        <div class="method-item reveal" style="--i: 1">
+          <div class="method-dot"><div class="dot-inner"></div></div>
+          <div class="method-content">
+            <div class="method-step">Fase 02</div>
+            <h3 class="method-title">Posicionamento Claro</h3>
+            <p class="method-desc">
+              Definimos sua mensagem, seu diferencial e como comunicar valor para
+              que o preço deixe de ser o único critério de escolha.
+            </p>
+          </div>
+        </div>
+
+        <div class="method-item reveal" style="--i: 2">
+          <div class="method-dot"><div class="dot-inner"></div></div>
+          <div class="method-content">
+            <div class="method-step">Fase 03</div>
+            <h3 class="method-title">Conteúdo Estratégico</h3>
+            <p class="method-desc">
+              Uma linha editorial que conecta com seu público, transforma seguidores
+              em clientes e constrói autoridade no mercado.
+            </p>
+          </div>
+        </div>
+
+        <div class="method-item reveal" style="--i: 3">
+          <div class="method-dot"><div class="dot-inner"></div></div>
+          <div class="method-content">
+            <div class="method-step">Fase 04</div>
+            <h3 class="method-title">Crescimento Consistente</h3>
+            <p class="method-desc">
+              Acompanhamento contínuo com insights de marketing e vendas para
+              assumir o controle do próprio crescimento.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       STATS STRIP
+       ═══════════════════════════════════════ -->
+  <div class="stats-strip">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat reveal" style="--i: 0">
+          <div class="stat-value" data-count="717" data-suffix="+">0</div>
+          <div class="stat-label">Já nos seguem</div>
+        </div>
+        <div class="stat reveal" style="--i: 1">
+          <div class="stat-value" data-count="100" data-suffix="%">0</div>
+          <div class="stat-label">Compromisso</div>
+        </div>
+        <div class="stat reveal" style="--i: 2">
+          <div class="stat-value" data-count="3" data-suffix="">0</div>
+          <div class="stat-label">Pilares fundadores</div>
+        </div>
+        <div class="stat reveal" style="--i: 3">
+          <div class="stat-value" data-count="1" data-suffix="">0</div>
+          <div class="stat-label">Grande lançamento</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       REGISTRATION + SCHEDULING FORM
+       ═══════════════════════════════════════ -->
+  <section class="form-section" id="cadastro">
+    <div class="container">
+      <div class="form-container">
+        <div class="section-header reveal" style="text-align: center;">
+          <div class="section-label" style="justify-content: center;">Cadastre-se</div>
+          <h2 class="section-title" style="text-align: center;">
+            Seja o primeiro a<br>
+            <em>virar a chave</em>
+          </h2>
+          <p class="section-desc" style="margin: 0 auto; text-align: center;">
+            Cadastre-se para receber novidades em primeira mão e, se quiser,
+            agende uma conversa com nossa equipe.
+          </p>
+        </div>
+
+        <div class="form-wrapper reveal" id="formWrapper">
+          <form id="registrationForm" onsubmit="handleSubmit(event)">
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="name">Seu nome</label>
+                <input type="text" id="name" class="form-input" placeholder="Nome completo" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="email">E-mail</label>
+                <input type="email" id="email" class="form-input" placeholder="seu@email.com" required>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="phone">WhatsApp</label>
+                <input type="tel" id="phone" class="form-input" placeholder="(00) 00000-0000">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="business">Seu negócio</label>
+                <select id="business" class="form-select">
+                  <option value="" disabled selected>Selecione...</option>
+                  <option value="pet-shop">Pet Shop</option>
+                  <option value="veterinario">Clínica Veterinária</option>
+                  <option value="pet-shop-vet">Pet Shop + Veterinário</option>
+                  <option value="outro">Outro segmento pet</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-divider">Agendar uma conversa (opcional)</div>
+
+            <div class="form-group">
+              <label class="form-label">Prefere qual horário?</label>
+              <div class="scheduler-grid" id="timeSlots">
+                <button type="button" class="time-slot" data-time="manha-semana" onclick="selectSlot(this)">
+                  Manhã (seg-sex)
+                </button>
+                <button type="button" class="time-slot" data-time="tarde-semana" onclick="selectSlot(this)">
+                  Tarde (seg-sex)
+                </button>
+                <button type="button" class="time-slot" data-time="noite-semana" onclick="selectSlot(this)">
+                  Noite (seg-sex)
+                </button>
+                <button type="button" class="time-slot" data-time="sabado" onclick="selectSlot(this)">
+                  Sábado (manhã)
+                </button>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="message">Alguma mensagem? (opcional)</label>
+              <textarea id="message" class="form-textarea" placeholder="Conte um pouco sobre seu negócio ou suas dúvidas..."></textarea>
+            </div>
+
+            <button type="submit" class="btn-future" style="width: 100%; justify-content: center; margin-top: 0.5rem;">
+              <span class="btn-text">Garantir minha vaga</span>
+              <span class="btn-icon">→</span>
+            </button>
+          </form>
+
+          <div class="form-success" id="formSuccess">
+            <div class="form-success-icon">
+              <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="32" cy="32" r="30" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M20 32L28 40L44 24" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3>Cadastro realizado!</h3>
+            <p>Você será um dos primeiros a saber quando estivermos prontos. Fique de olho no seu e-mail.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ═══════════════════════════════════════
+       FOOTER
+       ═══════════════════════════════════════ -->
+  <footer class="footer" role="contentinfo">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <svg width="28" height="28" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="20" cy="20" r="19" stroke="var(--gold)" stroke-width="0.8"/>
+          <path d="M12 25C12 25 14 19 16 19C18 19 17 24 19 24C21 24 20 17 22 17C24 17 23 22 25 22C27 22 28 18 28 18" stroke="var(--gold)" stroke-width="1.2" stroke-linecap="round"/>
+        </svg>
+        <span class="footer-brand-text">do <span class="gold">Pet</span> ao <span class="gold">Vet</span></span>
+      </div>
+
+      <div class="footer-copy">
+        © 2026 Do Pet ao Vet no Digital — Todos os direitos reservados
+      </div>
+
+      <div class="footer-social">
+        <a href="https://www.instagram.com/dopetaovetnodigital/" target="_blank" rel="noopener noreferrer" aria-label="Siga no Instagram">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ═══════════════════════════════════════
+       JAVASCRIPT
+       ═══════════════════════════════════════ -->
+  <script>
+    // ═══ PARTICLE BACKGROUND ═══
+    const canvas = document.getElementById('particles-canvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    let mouseX = 0, mouseY = 0;
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+
+    class Particle {
+      constructor() {
+        this.reset();
+      }
+      reset() {
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * canvas.height;
+        this.size = Math.random() * 1.5 + 0.5;
+        this.speedX = (Math.random() - 0.5) * 0.3;
+        this.speedY = (Math.random() - 0.5) * 0.3;
+        this.opacity = Math.random() * 0.5 + 0.1;
+        this.pulse = Math.random() * Math.PI * 2;
+      }
+      update() {
+        this.x += this.speedX;
+        this.y += this.speedY;
+        this.pulse += 0.02;
+        this.opacity = 0.2 + Math.sin(this.pulse) * 0.15;
+
+        if (this.x < 0 || this.x > canvas.width || this.y < 0 || this.y > canvas.height) {
+          this.reset();
+        }
+      }
+      draw() {
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(212, 168, 67, ${this.opacity})`;
+        ctx.fill();
+      }
+    }
+
+    for (let i = 0; i < 60; i++) {
+      particles.push(new Particle());
+    }
+
+    function drawConnections() {
+      for (let i = 0; i < particles.length; i++) {
+        for (let j = i + 1; j < particles.length; j++) {
+          const dx = particles[i].x - particles[j].x;
+          const dy = particles[i].y - particles[j].y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < 120) {
+            ctx.beginPath();
+            ctx.moveTo(particles[i].x, particles[i].y);
+            ctx.lineTo(particles[j].x, particles[j].y);
+            ctx.strokeStyle = `rgba(212, 168, 67, ${0.06 * (1 - dist / 120)})`;
+            ctx.lineWidth = 0.5;
+            ctx.stroke();
+          }
+        }
+      }
+    }
+
+    function animateParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach(p => {
+        p.update();
+        p.draw();
+      });
+      drawConnections();
+      requestAnimationFrame(animateParticles);
+    }
+    animateParticles();
+
+    // ═══ CURSOR GLOW ═══
+    const cursorGlow = document.getElementById('cursorGlow');
+    let glowVisible = false;
+
+    document.addEventListener('mousemove', (e) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+      cursorGlow.style.left = e.clientX + 'px';
+      cursorGlow.style.top = e.clientY + 'px';
+      if (!glowVisible) {
+        cursorGlow.classList.add('visible');
+        glowVisible = true;
+      }
+    });
+
+    document.addEventListener('mouseleave', () => {
+      cursorGlow.classList.remove('visible');
+      glowVisible = false;
+    });
+
+    // ═══ NAV SCROLL ═══
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 60);
+    }, { passive: true });
+
+    // ═══ SCROLL REVEAL ═══
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('revealed');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -80px 0px' });
+
+    document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => {
+      revealObserver.observe(el);
+    });
+
+    // ═══ COUNTER ANIMATION ═══
+    function animateCounter(el, target, suffix) {
+      let current = 0;
+      const duration = 2000;
+      const step = target / (duration / 16);
+      const timer = setInterval(() => {
+        current += step;
+        if (current >= target) {
+          current = target;
+          clearInterval(timer);
+        }
+        el.textContent = Math.floor(current).toLocaleString('pt-BR') + suffix;
+      }, 16);
+    }
+
+    const statsObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.querySelectorAll('[data-count]').forEach(counter => {
+            const target = parseInt(counter.dataset.count);
+            const suffix = counter.dataset.suffix || '';
+            animateCounter(counter, target, suffix);
+          });
+          statsObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.4 });
+
+    document.querySelectorAll('.stats-grid').forEach(el => statsObserver.observe(el));
+
+    // ═══ SMOOTH SCROLL ═══
+    document.querySelectorAll('a[href^="#"]').forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        const target = document.querySelector(link.getAttribute('href'));
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+
+    // ═══ TIME SLOT SELECTION ═══
+    function selectSlot(el) {
+      document.querySelectorAll('.time-slot').forEach(slot => slot.classList.remove('selected'));
+      el.classList.toggle('selected');
+    }
+
+    // ═══ FORM SUBMISSION ═══
+    function handleSubmit(e) {
+      e.preventDefault();
+      const form = document.getElementById('registrationForm');
+      const success = document.getElementById('formSuccess');
+
+      // Collect form data
+      const data = {
+        name: document.getElementById('name').value,
+        email: document.getElementById('email').value,
+        phone: document.getElementById('phone').value,
+        business: document.getElementById('business').value,
+        timeSlot: document.querySelector('.time-slot.selected')?.dataset.time || '',
+        message: document.getElementById('message').value,
+        timestamp: new Date().toISOString()
+      };
+
+      console.log('Registration data:', data);
+
+      // Show success
+      form.style.display = 'none';
+      success.classList.add('active');
+    }
+
+    // ═══ MAGNETIC BUTTONS ═══
+    document.querySelectorAll('.btn-future, .btn-outline').forEach(btn => {
+      btn.addEventListener('mousemove', (e) => {
+        const rect = btn.getBoundingClientRect();
+        const x = e.clientX - rect.left - rect.width / 2;
+        const y = e.clientY - rect.top - rect.height / 2;
+        btn.style.transform = `translate(${x * 0.1}px, ${y * 0.1}px) scale(1.02)`;
+      });
+
+      btn.addEventListener('mouseleave', () => {
+        btn.style.transform = '';
+      });
+    });
+  </script>
+
+</body>
+</html>
